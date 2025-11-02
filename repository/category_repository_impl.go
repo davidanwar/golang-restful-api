@@ -6,13 +6,15 @@ import (
 	"errors"
 	"programmerzamannow/belajar-golang-restful-api/helper"
 	"programmerzamannow/belajar-golang-restful-api/model/domain"
+
+	"github.com/samber/do/v2"
 )
 
 type CategoryRepositoryImpl struct {
 }
 
-func NewCategoryRepository() CategoryRepository {
-	return &CategoryRepositoryImpl{}
+func NewCategoryRepository(i do.Injector) (CategoryRepository, error) {
+	return &CategoryRepositoryImpl{}, nil
 }
 
 func (repository *CategoryRepositoryImpl) Save(ctx context.Context, tx *sql.Tx, category domain.Category) domain.Category {

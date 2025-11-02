@@ -1,22 +1,24 @@
 package controller
 
 import (
-	"github.com/julienschmidt/httprouter"
 	"net/http"
 	"programmerzamannow/belajar-golang-restful-api/helper"
 	"programmerzamannow/belajar-golang-restful-api/model/web"
 	"programmerzamannow/belajar-golang-restful-api/service"
 	"strconv"
+
+	"github.com/julienschmidt/httprouter"
+	"github.com/samber/do/v2"
 )
 
 type CategoryControllerImpl struct {
 	CategoryService service.CategoryService
 }
 
-func NewCategoryController(categoryService service.CategoryService) CategoryController {
+func NewCategoryController(i do.Injector) (*CategoryControllerImpl, error) {
 	return &CategoryControllerImpl{
-		CategoryService: categoryService,
-	}
+		CategoryService: do.MustInvoke[service.CategoryService](i),
+	}, nil
 }
 
 func (controller *CategoryControllerImpl) Create(writer http.ResponseWriter, request *http.Request, params httprouter.Params) {

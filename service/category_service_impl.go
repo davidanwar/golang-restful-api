@@ -3,12 +3,14 @@ package service
 import (
 	"context"
 	"database/sql"
-	"github.com/go-playground/validator/v10"
 	"programmerzamannow/belajar-golang-restful-api/exception"
 	"programmerzamannow/belajar-golang-restful-api/helper"
 	"programmerzamannow/belajar-golang-restful-api/model/domain"
 	"programmerzamannow/belajar-golang-restful-api/model/web"
 	"programmerzamannow/belajar-golang-restful-api/repository"
+
+	"github.com/go-playground/validator/v10"
+	"github.com/samber/do/v2"
 )
 
 type CategoryServiceImpl struct {
@@ -17,12 +19,12 @@ type CategoryServiceImpl struct {
 	Validate           *validator.Validate
 }
 
-func NewCategoryService(categoryRepository repository.CategoryRepository, DB *sql.DB, validate *validator.Validate) CategoryService {
+func NewCategoryService(i do.Injector) (CategoryService, error) {
 	return &CategoryServiceImpl{
-		CategoryRepository: categoryRepository,
-		DB:                 DB,
-		Validate:           validate,
-	}
+		CategoryRepository: do.MustInvoke[repository.CategoryRepository](i),
+		DB:                 do.MustInvoke[*sql.DB](i),
+		Validate:           do.MustInvoke[*validator.Validate](i),
+	}, nil
 }
 
 func (service *CategoryServiceImpl) Create(ctx context.Context, request web.CategoryCreateRequest) web.CategoryResponse {
